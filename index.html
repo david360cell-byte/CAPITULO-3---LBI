@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 3 - LBI</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+      line-height: 1.6;
+      background: #f5f5f5;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #status {
+      text-align: center;
+      font-size: 18px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Seja bem-vindo!</h1>
+
+    <p>
+      Você está acessando o Capítulo 3 da Lei Brasileira de Inclusão
+      da Pessoa com Deficiência.
+    </p>
+
+    <p id="status">Iniciando a leitura...</p>
+
+    <div id="texto">
+      CAPÍTULO III
+
+DA TECNOLOGIA ASSISTIVA
+
+Art. 74. É garantido à pessoa com deficiência acesso a produtos, recursos, estratégias, práticas, processos, métodos e serviços de tecnologia assistiva que maximizem sua autonomia, mobilidade pessoal e qualidade de vida.
+
+Art. 75. O poder público desenvolverá plano específico de medidas, a ser renovado em cada período de 4 (quatro) anos, com a finalidade de:     (Regulamento)
+
+I - facilitar o acesso a crédito especializado, inclusive com oferta de linhas de crédito subsidiadas, específicas para aquisição de tecnologia assistiva;
+
+II - agilizar, simplificar e priorizar procedimentos de importação de tecnologia assistiva, especialmente as questões atinentes a procedimentos alfandegários e sanitários;
+
+III - criar mecanismos de fomento à pesquisa e à produção nacional de tecnologia assistiva, inclusive por meio de concessão de linhas de crédito subsidiado e de parcerias com institutos de pesquisa oficiais;
+
+IV - eliminar ou reduzir a tributação da cadeia produtiva e de importação de tecnologia assistiva;
+
+V - facilitar e agilizar o processo de inclusão de novos recursos de tecnologia assistiva no rol de produtos distribuídos no âmbito do SUS e por outros órgãos governamentais.
+
+Parágrafo único. Para fazer cumprir o disposto neste artigo, os procedimentos constantes do plano específico de medidas deverão ser avaliados, pelo menos, a cada 2 (dois) anos.
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      const texto = document.getElementById("texto").innerText;
+
+      const fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      fala.rate = 0.9;
+      fala.pitch = 1;
+      fala.volume = 1;
+
+      speechSynthesis.speak(fala);
+
+      document.getElementById("status").innerText =
+        "Leitura do Capítulo 3 iniciada.";
+    };
+  </script>
+
+</body>
+</html>
